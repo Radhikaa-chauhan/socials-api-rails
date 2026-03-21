@@ -1,0 +1,115 @@
+
+# BUNDLER
+
+/.bundle
+vendor/bundle
+
+# ENVIRONMENT FILES (SENSITIVE)
+.env
+.env*
+.env.local
+.env.development
+.env.test
+.env.production
+
+# RAILS SECURITY KEYS
+
+/config/*.key
+config/master.key
+config/credentials.yml.enc
+
+# DATABASE (you have db/ folder)
+/db/*.sqlite3
+/db/*.sqlite3-journal
+/db/*.sqlite3-shm
+/db/*.sqlite3-wal
+
+# LOGS (you have log/ folder)
+
+/log/*
+!/log/.keep
+*.log
+
+# TEMP FILES (you have tmp/ folder)
+
+/tmp/*
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+
+# STORAGE (you have storage/ folder)
+
+/storage/*
+!/storage/.keep
+/public/uploads/*
+
+
+# KAMAL (you have .kamal/ folder)
+
+.kamal/
+
+# DOCKER (you have Dockerfile)
+
+.docker/
+docker-compose.override.yml
+
+# RUBOCOP (you have .rubocop.yml)
+
+.rubocop-*.yml
+
+
+# MAC SYSTEM FILES
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+
+# WINDOWS SYSTEM FILES
+
+Thumbs.db
+desktop.ini
+
+
+# IDE FILES
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+
+# RUBY / RAILS
+
+*.rbc
+/coverage/
+/public/system
+/public/assets
+/public/packs
+rerun.txt
+
+
+# BYEBUG / DEBUGGING
+
+.byebug_history
+.pry_history
+
+
+# TESTING (you have test/ folder)
+
+/test/reports/*
+/coverage/*
+.rspec_status
+
+
+# SPRING
+/.springconfig/database.yml
+/config/database.yml
