@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  skip_before_action :authenticate, only: [:create]
+  skip_before_action :authenticate, only: [ :create ]
   def index
     users = User.all
     render json: users
@@ -13,19 +13,19 @@ class UsersController < ApplicationController
   def create
     user = User.new(user_params)
     if user.save
-      render json: {message: "User created successfully", user: user}, status: :created
+      render json: { message: "User created successfully", user: user }, status: :created
     else
-      render json: {errors: user.errors}, status: :unprocessable_entity
+      render json: { errors: user.errors }, status: :unprocessable_entity
     end
   end
 
   def index
-    render json: {users: User.all.map(&:as_json)}
+    render json: { users: User.all.map(&:as_json) }
   end
 
   private
 
   def user_params
-    params.require(:user).permit(:email, :password, :first_name, :last_name,:username)
+    params.require(:user).permit(:email, :password, :first_name, :last_name, :username)
   end
 end

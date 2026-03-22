@@ -7,31 +7,31 @@ class ApplicationController < ActionController::API
   private
 
   def authenticate
-    authorization_header = request.headers['Authorization']
+    authorization_header = request.headers["Authorization"]
 
     unless authorization_header
-      render json: { error: 'No token provided' }, status: :unauthorized
+      render json: { error: "No token provided" }, status: :unauthorized
       return
     end
 
-    token = authorization_header.split(' ').last
+    token = authorization_header.split(" ").last
     decoded_token = JsonWebToken.decode(token)
 
     if decoded_token
       @current_user = User.find(decoded_token[:user_id])
     else
-      render json: { error: 'Invalid or expired token' }, status: :unauthorized
+      render json: { error: "Invalid or expired token" }, status: :unauthorized
     end
 
   rescue ActiveRecord::RecordNotFound
-    render json: { error: 'User not found' }, status: :unauthorized
+    render json: { error: "User not found" }, status: :unauthorized
   end
 
   def invalid_token
-    render json: { error: 'Invalid token' }, status: :unauthorized
+    render json: { error: "Invalid token" }, status: :unauthorized
   end
 
   def decode_error
-    render json: { error: 'Decode error' }, status: :unauthorized
+    render json: { error: "Decode error" }, status: :unauthorized
   end
 end

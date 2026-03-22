@@ -51,4 +51,4 @@ end
 
 gem "jwt", "~> 3.1"
 
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
